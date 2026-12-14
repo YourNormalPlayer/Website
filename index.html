@@ -236,21 +236,44 @@ details p{margin:0 0 18px;color:var(--muted)}
 .gtabs button[aria-selected=true]{background:var(--purple);border-color:var(--purple);color:#fff;font-weight:700}
 .panel{padding-block:clamp(32px,5vw,64px)}
 .panel h2{margin-bottom:.3em}
-.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:28px}
-.groups .card{padding:22px}
-.groups h3{font-size:13px;color:var(--purple);font-weight:700;margin-bottom:12px}
-.feat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px;background:var(--panel)}
-.feat b{display:block}
-.feat span{color:var(--muted);font-size:14px}
+.fsearch{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.fsearch input{flex:1 1 280px;max-width:480px;min-height:48px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Roboto,sans-serif}
+.fsearch input:focus{outline:2px solid var(--purple);outline-offset:1px}
+.fsearch span{color:var(--muted);font-size:14px}
+.gjump{display:flex;gap:6px;margin-top:14px}
+.gjump a{flex:none;text-decoration:none;text-transform:capitalize;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:14px}
+.gjump a:hover{border-color:var(--purple);color:var(--ink)}
+.fgroup{margin-top:36px;scroll-margin-top:140px}
+.ghd{font-size:14px;color:var(--purple);font-weight:700;margin:0 0 12px;display:flex;align-items:center;gap:12px}
+.ghd::after{content:"";flex:1;height:1px;background:var(--line)}
+.tabcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.tabcard{padding:18px 20px}
+.tabcard h4{margin:0 0 6px;font-size:20px;font-weight:900;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tabcard h4 small{font-size:12px;font-weight:700;background:#2c1d47;color:#c9a8ff;padding:2px 9px;border-radius:999px}
+.sec{margin-top:12px}
+.sl{font-size:13px;color:var(--muted);margin-bottom:6px}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fc{font-size:14px;padding:4px 10px;border-radius:7px;background:var(--panel);border:1px solid var(--line)}
+.fc.hit{border-color:var(--purple);background:#2c1d47}
+.none{color:var(--muted);margin-top:28px}
 .log{margin-top:28px;display:grid;gap:12px}
-.log .card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 22px}
+.upd{padding:22px 24px}
+.uh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.uh small{color:var(--muted);font-size:14px}
+.ucols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;align-items:start}
+.ucol{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ucol h5{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.ucol h5 small{font-size:12px;color:var(--muted);font-weight:500}
+.ucol ul{margin:0;padding-left:18px}
+.ucol li{margin:3px 0}
+.ucol.added h5{color:#7be0a0}.ucol.fixed h5{color:#7fc8ff}.ucol.changed h5{color:#ffd27a}.ucol.removed h5{color:#ff8fa8}
 .log b{font-size:20px;font-weight:900}
 .log small{display:block;color:var(--muted);font-size:13px}
 .log ul{margin:0;padding-left:18px}
 .log .card:first-child{border-color:var(--purple)}
 .kind{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:5px;margin-top:6px;background:#2c1d47;color:#c9a8ff}
 .kind.fix{background:#3a1d2c;color:#ffa8c9}
-@media(max-width:560px){.log .card{grid-template-columns:minmax(0,1fr);gap:6px}}
+
 .bases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin-top:28px}
 .base{overflow:hidden}
 .base .pic{aspect-ratio:4/3;display:block;background:var(--panel);border-bottom:1px solid var(--line)}
@@ -354,23 +377,127 @@ const GAMES = [
     id: 'lumber-tycoon-2',
     name: 'Lumber Tycoon 2',
     status: 'Working',
-    short: 'Character, world, property, vehicles, wood and item tools in one menu.',
-    desc: 'Everything you need for Lumber Tycoon 2 in one menu: character and world settings, property and vehicle tools, and a full set of wood and item tools.',
-    tags: ['Paid', 'Free version', 'Bases'],
+    short: 'Player, world, property, vehicles, wood, items, an auto builder, wire art and Discord tools in one menu.',
+    desc: 'The full Lumber Tycoon 2 toolkit: movement and camera, teleports, slots and land, vehicle tuning, wood and auto buy, item teleport and sorting, a blueprint builder and auto builder, wire art, and Discord base transfers.',
+    tags: ['Paid', 'Auto Builder', 'Wire Art', 'Bases'],
     art: ART.lumber,
-    facts: [['8', 'tabs'], ['Dec 2026', 'last update'], ['RightControl', 'hide menu']],
-    // Features: group name, then [feature name, short description]. Leave the description '' if you want just the name.
+    // tabs and features are counted automatically
+    facts: [['Dec 2026', 'last update'], ['RightControl', 'hide menu']],
+    // Features: GROUP → tab → [section, 'feature, feature, feature'] (separate features with ", ")
     features: [
-      ['PLAYER', [['Character', ''], ['World', '']]],
-      ['PROPERTY', [['Property', ''], ['Vehicles', '']]],
-      ['RESOURCES', [['Wood', ''], ['Auto Buy', ''], ['Items', ''], ['Item Sorter', '']]]
+      ['PLAYER', [
+        ['Character', [
+          ['Movement', 'Walkspeed, Sprint Speed, Jumppower, Infinite Jump, Fly + Fly Speed, Sprint (bind + mobile toggle), Noclip, Gravity'],
+          ['Tools', 'Flashlight, Hard Dragger, Identify Tool, B-Tools, Safe Death'],
+          ['Camera', 'FOV, Hip Height, Infinite Zoom, Reset to Default, Free Camera + speed']
+        ]],
+        ['World', [
+          ['Lighting', 'Brightness, Always Day, Always Night, Spook Event, No Fog, Shadows'],
+          ['Map', 'Remove Maze Walls, Remove Boulders, Water Walk, No Water, Lower Bridge, TP Tool, TP to Spawn, TP to Player, TP to Player Base'],
+          ['Locations', 'TP to Biome, TP to Store, TP to Special, View End Tree']
+        ]]
+      ]],
+      ['PROPERTY', [
+        ['Property', [
+          ['Slots', 'Select Slot, Load Slot, Force Save, Overwrite Slot'],
+          ['Base', 'Teleport To Your Base, Anti Teleport To Base On Load'],
+          ['Land', 'Buy Land, Sell Sold Sign'],
+          ['Land Art', 'Land Art, Rainbow Land, Revert To Default']
+        ]],
+        ['Vehicles', [
+          ['Tuning', 'Speed Multiplier, Steer Angle, Steer Velocity'],
+          ['Actions', 'Flip Vehicle, Rainbow Vehicle, Vehicle Click TP, Auto Close Doors, Snap To Plot Grid, Ignore Truck Gap'],
+          ['Spawner', 'Vehicle Color, Delete Pad After Spawn, Start / Abort Vehicle Spawner']
+        ]]
+      ]],
+      ['RESOURCES', [
+        ['Wood', [
+          ['Get Tree', 'Tree Type, Size, Amount, Get / Abort'],
+          ['Selling', 'Sell All Logs, Sell All Planks, Click To Sell Tree, Click To Sell Plank'],
+          ['Blueprint Filler', 'Supply Player, Wood Type, Click To Fill, Fill All Blueprints'],
+          ['Wood Tools', 'Click To Stand Plank, 1x1 Cutter, Wood Counter'],
+          ['Trees', 'Remove Trees, Grab Free Logs, Grab All Your Logs, Dismember Tree']
+        ]],
+        ['Auto Buy', [
+          ['Auto Buy', 'Clone While Buying, Item To Buy, Amount To Buy, Start / Abort'],
+          ['Blueprints', 'Don’t Open Blueprint Boxes, Buy Unowned Blueprints'],
+          ['Quick Buys', 'Power Of Ease, Ferry Ticket, Bridge Toll, Rukiryaxe']
+        ]],
+        ['Items', [
+          ['Item / Wood TP', 'Click Select, Group Select, Lasso Select, Teleport Selected, Set / Remove TP Position, Watch From Above, Clear Selection, Stop Teleport']
+        ]],
+        ['Item Sorter', [
+          ['Sorter', 'Select Mode, Layout, Sort Speed, Sort Selected, Rotate / Turn, Watch From Above, Stop Sorting'],
+          ['Tools', 'Item Counter, Recover Axes'],
+          ['Candy', 'Open All Candy Bags, Highlight Rare, Auto Eat Non-Rare'],
+          ['Pumpkins', 'Open All, Turn Off Lights, Stud Size']
+        ]]
+      ]],
+      ['BUILDING', [
+        ['Builder', [
+          ['Blueprint Tools', 'Delete / Restore BP Tool, Blueprint Lasso, Group Select BP, Delete Selected, Clear Selection, Delete All BP, Restore BP'],
+          ['Studio & Grid', 'Snap To Grid, Resize Blueprint + direction, Studio Controls + sensitivity, Rotate Rings & Move Arrows, Grid System, Grid Up / Down'],
+          ['Delete Filled', 'Click Only, All Filled, Filled Lasso, Group Select, Mass Delete']
+        ]],
+        ['Auto Builder', [
+          ['Copy & Load', 'Player, Base Name, Copy Player Base, Saved Builds, Build Link, Check Build List'],
+          ['Save', 'Copy To Clipboard, Save To File'],
+          ['Preview', 'Solid Preview, Load Preview, Unload, Preview Controls']
+        ]],
+        ['Wire Art', [
+          ['Wire Art', 'Premade Wire Arts, GitHub Link, Size, Preview, Disable Preview, Auto Buy Wires, Use Wires On Base, Use Non-Boxed Wires, Build / Abort'],
+          ['Text & Walls', 'Wire to Text, Wall Builder (width / height / wood), Text Builder (text / wood / letter gap / wrap), Preview / Build / Abort / Clear']
+        ]]
+      ]],
+      ['COMMUNITY', [
+        ['Discord', [
+          ['Slots', 'Slot Names'],
+          ['Discord Importer', 'Slot Importer, Export to Discord, Send Base Count'],
+          ['Discord Pings', 'Ping Webhook, Ping When Build Finishes, Send Copied Bases, Send Test Ping'],
+          ['Base Transfer', 'Role, Receiver, Me / Helper Toggles, Helper Delay, Start Transfer, Send To, Helper Part Controls, Helper Slot, Load / Save Slot, Whitelist All, TP To Me, Rejoin']
+        ]]
+      ]]
     ],
     // Updates: version, date, type ('update' or 'fix'), list of changes
+    // Updates, newest first: name, date, then lists under Added / Fixed / Changed / Removed (leave out any you don't need)
     updates: [
-      ['Latest', 'Dec 2026', 'update', ['Odyssey Paid released', 'New Overview tab with live session stats']],
-      ['Previous', 'Nov 2026', 'update', ['Item Sorter added']],
-      ['Bug fixes', 'Nov 2026', 'fix', ['General bug fixes']],
-      ['First release', 'Oct 2026', 'update', ['Odyssey Hub launched']]
+      ['New Odyssey UI', 'Dec 2026', {
+        Added: [
+          'New Odyssey UI',
+          'Base Builder panel: pick your builder and wood, see what you have and need',
+          'Preview Controls: move, turn, resize, paint / swap wood, undo, hide',
+          'Start Building popup: buy missing, use yours or build all',
+          'Wire previews show real wire colors and icicles hang',
+          'Resize for Wire Art builds',
+          'New Odyssey wire format with wire name, color and type',
+          'Aurora build file support',
+          'Wire check after building: places any missing wires',
+          'Use Wires On Base takes wires not part of the build',
+          'Base Transfer: control another account',
+          'Clone While Buying: control a clone while Auto Buy runs',
+          'Money, Slot Cooldown and Ferry status on Home',
+          'Gravity slider',
+          'Teleport sub tab on Character',
+          'Water hides near the Baby Statue'
+        ],
+        Fixed: [
+          'Paintings show their real frame colors in the preview',
+          'The preview stays on your plot, even after you move it',
+          'Auto Buy now brings gifts back to your base',
+          'All corner wedges build and scale right'
+        ],
+        Changed: [
+          'Sprint Speed moved under Walkspeed'
+        ],
+        Removed: [
+          'Steal Blueprints',
+          'Use Autobuy / Use Supplies toggles: now in the Start Building popup',
+          'Auto-Adjusted Height: builds always sit on your plot',
+          'Start orbs',
+          'Wire Changer: now in Preview Controls',
+          'Wires At Once'
+        ]
+      }]
     ],
     // Bases: name, size, description, picture.
     // For a real screenshot use img: 'bases/my-base.png' and upload that file to a "bases" folder in your repo.
@@ -422,16 +549,23 @@ $('faqList').innerHTML = FAQ.map(([q, a]) => `<details class="card"><summary>${q
 
 // ---- game page ----
 let game = null, tab = 'features', size = 'All';
+const countFeatures = g => g.features.reduce((n, [, tabs]) => n + tabs.reduce((m, [, secs]) => m + secs.reduce((k, [, s]) => k + s.split(', ').length, 0), 0), 0);
+const countTabs = g => g.features.reduce((n, [, tabs]) => n + tabs.length, 0);
 
 const panels = {
   features: g => `<h2>Features</h2><p class="lead">Everything in the ${g.name} script, grouped the same way as the menu.</p>
-    <div class="groups">${g.features.map(([grp, items]) => `<div class="card"><h3>${grp}</h3>${
-      items.map(([n, d]) => `<div class="feat"><b>${n}</b>${d ? `<span>${d}</span>` : ''}</div>`).join('')}</div>`).join('')}</div>`,
-  updates: g => `<h2>Updates</h2><p class="lead">Every update and bug fix for ${g.name}, newest first.</p>
-    <div class="log">${g.updates.map(([v, date, kind, items]) => `<div class="card"><span><b>${v}</b><small>${date}</small>
-      <span class="kind ${kind === 'fix' ? 'fix' : ''}">${kind === 'fix' ? 'Bug fixes' : 'Update'}</span></span>
-      <ul>${items.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
-    <p class="note">Sample entries: replace with your real update notes.</p>`,
+    <div class="fsearch"><input id="fq" type="search" placeholder="Search ${countFeatures(g)} features…" autocomplete="off" aria-label="Search features"><span id="fcount"></span></div>
+    <div class="gjump scroll">${g.features.map(([grp]) => `<a href="#" data-jump="${grp}">${grp.toLowerCase()}</a>`).join('')}</div>
+    ${g.features.map(([grp, tabs]) => `<div class="fgroup" data-group="${grp}"><h3 class="ghd">${grp}</h3><div class="tabcards">${
+      tabs.map(([tname, secs]) => `<div class="card tabcard"><h4>${tname}<small>${secs.reduce((n, [, s]) => n + s.split(', ').length, 0)}</small></h4>${
+        secs.map(([sname, list]) => `<div class="sec"><div class="sl">${sname}</div><div class="fchips">${
+          list.split(', ').map(f => `<span class="fc">${f}</span>`).join('')}</div></div>`).join('')}</div>`).join('')}</div></div>`).join('')}
+    <p class="none" id="fnone" hidden>No features match that search.</p>`,
+  updates: g => `<h2>Updates</h2><p class="lead">Everything added, fixed, changed and removed in ${g.name}, newest first.</p>
+    <div class="log">${g.updates.map(([v, date, parts], i) => `<div class="card upd">
+      <div class="uh"><b>${v}</b><small>${date}</small>${i === 0 ? '<span class="kind">Latest</span>' : ''}</div>
+      <div class="ucols">${Object.entries(parts).map(([k, list]) => `<div class="ucol ${k.toLowerCase()}">
+        <h5>${k}<small>${list.length}</small></h5><ul>${list.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></div>`).join('')}</div>`,
   bases: g => {
     const sizes = ['All', ...new Set(g.bases.map(b => b.size))];
     const list = g.bases.filter(b => size === 'All' || b.size === size);
@@ -458,7 +592,8 @@ function openGame(g) {
   $('gName').textContent = g.name;
   $('gDesc').textContent = g.desc;
   $('gChips').innerHTML = `<span class="status">${g.status}</span>` + g.tags.map(t => `<span class="chip">${t}</span>`).join('');
-  $('gFacts').innerHTML = g.facts.map(([v, l]) => `<div><b>${v}</b>${l}</div>`).join('');
+  const facts = [[countTabs(g), 'tabs'], [countFeatures(g) + '+', 'features'], ...g.facts];
+  $('gFacts').innerHTML = facts.map(([v, l]) => `<div><b>${v}</b>${l}</div>`).join('');
   $('gArt').innerHTML = g.art;
   document.title = g.name + ' · Odyssey Hub';
   drawTabs();
@@ -469,8 +604,34 @@ $('gTabs').addEventListener('click', e => {
   tab = b.dataset.tab; drawTabs();
 });
 $('gPanel').addEventListener('click', e => {
+  const j = e.target.closest('[data-jump]');
+  if (j) { e.preventDefault(); document.querySelector(`[data-group="${j.dataset.jump}"]`)?.scrollIntoView({ behavior: 'smooth' }); return; }
   const b = e.target.closest('[data-size]'); if (!b) return;
   size = b.dataset.size; drawTabs();
+});
+// live feature search
+$('gPanel').addEventListener('input', e => {
+  if (e.target.id !== 'fq') return;
+  const q = e.target.value.trim().toLowerCase();
+  let hits = 0;
+  document.querySelectorAll('.tabcard').forEach(card => {
+    const tabHit = q && card.querySelector('h4').firstChild.textContent.toLowerCase().includes(q);
+    let any = false;
+    card.querySelectorAll('.sec').forEach(sec => {
+      const secHit = q && sec.querySelector('.sl').textContent.toLowerCase().includes(q);
+      let secAny = false;
+      sec.querySelectorAll('.fc').forEach(c => {
+        const m = !q || tabHit || secHit || c.textContent.toLowerCase().includes(q);
+        c.hidden = !m; c.classList.toggle('hit', !!q && m);
+        if (m) { secAny = true; if (q) hits++; }
+      });
+      sec.hidden = !secAny; if (secAny) any = true;
+    });
+    card.hidden = !any;
+  });
+  document.querySelectorAll('.fgroup').forEach(g => g.hidden = !g.querySelector('.tabcard:not([hidden])'));
+  $('fcount').textContent = q ? `${hits} match${hits === 1 ? '' : 'es'}` : '';
+  $('fnone').hidden = !q || hits > 0;
 });
 
 function route() {
