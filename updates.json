@@ -1,0 +1,43 @@
+{
+  "lumber-tycoon-2": [
+    {
+      "title": "New Odyssey UI",
+      "date": "Dec 13, 2026",
+      "Added": [
+        "New Odyssey UI",
+        "Base Builder panel: pick your builder and wood, see what you have and need",
+        "Preview Controls: move, turn, resize, paint / swap wood, undo, hide",
+        "Start Building popup: buy missing, use yours or build all",
+        "Wire previews show real wire colors and icicles hang",
+        "Resize for Wire Art builds",
+        "New Odyssey wire format with wire name, color and type",
+        "Aurora build file support",
+        "Wire check after building: places any missing wires",
+        "Use Wires On Base takes wires not part of the build",
+        "Base Transfer: control another account",
+        "Clone While Buying: control a clone while Auto Buy runs",
+        "Money, Slot Cooldown and Ferry status on Home",
+        "Gravity slider",
+        "Teleport sub tab on Character",
+        "Water hides near the Baby Statue"
+      ],
+      "Fixed": [
+        "Paintings show their real frame colors in the preview",
+        "The preview stays on your plot, even after you move it",
+        "Auto Buy now brings gifts back to your base",
+        "All corner wedges build and scale right"
+      ],
+      "Changed": [
+        "Sprint Speed moved under Walkspeed"
+      ],
+      "Removed": [
+        "Steal Blueprints",
+        "Use Autobuy / Use Supplies toggles: now in the Start Building popup",
+        "Auto-Adjusted Height: builds always sit on your plot",
+        "Start orbs",
+        "Wire Changer: now in Preview Controls",
+        "Wires At Once"
+      ]
+    }
+  ]
+}
